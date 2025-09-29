@@ -41,22 +41,29 @@ android {
         compose = true
     }
 }
-
+// 💡 ADD THE RESOLUTION STRATEGY BLOCK HERE
+configurations.all {
+    resolutionStrategy {
+        // Force the version to resolve the javapoet conflict
+        force("com.squareup:javapoet:1.13.0")
+    }
+}
+// Disable the aggregating task that is causing the NoSuchMethodError
+hilt {
+    enableAggregatingTask = false
+}
 dependencies {
 
-    // 💡 Add this line to enable the composable viewModel() function
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.3")
+    // 1. Hilt Core (The main library)
+    implementation("com.google.dagger:hilt-android:2.51.1")
 
-    // You likely also have this for your ViewModel class itself
-    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.3")
-
-    // Hilt Core
-    implementation("com.google.dagger:hilt-android:2.51.1") // Use the latest stable version
+    // 2. Hilt Annotation Processor (The code generator)
+    // This MUST match the implementation version.
     kapt("com.google.dagger:hilt-compiler:2.51.1")
 
-    // Hilt Navigation Compose (for injecting ViewModel into Composables)
-    implementation("androidx.hilt:hilt-navigation-compose:1.2.0") // Use the latest stable version
-
+    // 3. Hilt Navigation Compose (Provides hiltViewModel() for injection in Composables)
+    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
+    // ...
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
