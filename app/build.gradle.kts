@@ -2,6 +2,9 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    // 💡 Add the Hilt plugin
+    kotlin("kapt")
+    id("com.google.dagger.hilt.android")
 }
 
 android {
@@ -40,6 +43,19 @@ android {
 }
 
 dependencies {
+
+    // 💡 Add this line to enable the composable viewModel() function
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.3")
+
+    // You likely also have this for your ViewModel class itself
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.3")
+
+    // Hilt Core
+    implementation("com.google.dagger:hilt-android:2.51.1") // Use the latest stable version
+    kapt("com.google.dagger:hilt-compiler:2.51.1")
+
+    // Hilt Navigation Compose (for injecting ViewModel into Composables)
+    implementation("androidx.hilt:hilt-navigation-compose:1.2.0") // Use the latest stable version
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

@@ -1,4 +1,8 @@
 package com.trio.couroutinesample
 
-class CoroutineSampleApplication {
+import android.app.Application
+import dagger.hilt.android.HiltAndroidApp
+
+@HiltAndroidApp
+class CoroutineSampleApplication: Application() {
 }
